@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GEAR LAB 電競裝備實驗室｜資工二乙 41418234 黃詠翔</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ch8: Header 頁首 -->
+    <header id="header">
+        <h1>GEAR LAB 電競裝備實驗室</h1>
+        <p>專為 FPS 玩家與桌面美學打造的精選電競周邊商店 ｜ <strong>資工二乙 41418234 黃詠翔</strong></p>
+        <div id="gohome">
+            <a href="tech.html">★ 技術說明與應用位置（加分項）</a>
+        </div>
+    </header>
+
+    <!-- ch9: 多層級下拉選單 -->
+    <div id="menu-bar" class="clearfix">
+        <ul class="menu">
+            <li><a href="#hero">首頁主打</a></li>
+            <li><a href="#products">所有商品 ▾</a>
+                <ul>
+                    <li><a href="#products">熱門電競滑鼠</a></li>
+                    <li><a href="#products">機械式鍵盤</a></li>
+                    <li><a href="#specs">滑鼠規格比較 ▸</a>
+                        <ul>
+                            <li><a href="#specs">超輕量無線款</a></li>
+                            <li><a href="#specs">人體工學有線款</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><a href="#showcase">款式預覽</a></li>
+            <li><a href="#order">線上訂購</a></li>
+            <li><a href="#faq">常見問題</a></li>
+            <li><a href="tech.html">技術彙整頁</a></li>
+        </ul>
+    </div>
+
+    <!-- ch8: 導航列 -->
+    <nav id="nav">
+        目前位置：<a href="#hero">首頁</a> &gt; <a href="#products">電競周邊</a> &gt; 主打館 |
+        <button type="button" class="btn-secondary" style="padding:3px 10px; font-size:12px; margin-left:10px;" onclick="toggleTheme()">切換 深色 / 淺色 外觀</button>
+    </nav>
+
+    <!-- ch8: 主內容 + 側邊欄骨架 -->
+    <div id="wrapper">
+        <main>
+            <!-- 主打橫幅 -->
+            <div id="hero" class="hero-banner">
+                <div>
+                    <h2>輕量極速．精準定位</h2>
+                    <p style="color:#c9d1d9; margin-bottom:14px;">全館單筆滿 <strong>NT$2,000 免運費</strong>，今日下單加贈防滑鼠貼！</p>
+                    <a href="#products" class="btn-primary" style="display:inline-block;">立即逛商品</a>
+                </div>
+                <div style="text-align:right;">
+                    <div id="daily-promo-main" class="promo-badge">讀取今日優惠中...</div>
+                    <p style="font-size:12px; color:#8b949e; margin-top:6px;">由 ch13 switch + Date().getDay() 動態計算</p>
+                </div>
+            </div>
+
+            <!-- 商品展示區（ch13 for迴圈 + ch14 搜尋事件 & 陣列購物車） -->
+            <section id="products">
+                <h2>🔥 熱銷電競商品</h2>
+                <div style="margin-bottom:14px;">
+                    <label for="search-input">即時搜尋商品：</label>
+                    <input type="text" id="search-input" placeholder="輸入關鍵字，例如：滑鼠、鍵盤..." onkeyup="filterProducts()">
+                    <button type="button" class="btn-secondary" onclick="clearSearch()">清空搜尋</button>
+                </div>
+                <div id="product-list" class="product-grid">
+                    <!-- 由 JavaScript for 迴圈動態產生 (ch13 + ch15) -->
+                </div>
+            </section>
+
+            <!-- ch15: 點擊切換圖片屬性與 CSS 類別 -->
+            <section id="showcase">
+                <h2>🎨 主打商品配色與外框切換</h2>
+                <p style="font-size:14px; color:#8b949e; margin-bottom:12px;">點擊下方按鈕切換顏色版本（使用 <code>setAttribute</code>）與展示框形狀（使用 <code>className</code>）：</p>
+                <div class="showcase">
+                    <img id="preview-img" class="img-square" width="320" height="200"
+                         src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMjAnIGhlaWdodD0nMjAwJz48cmVjdCB3aWR0aD0nMzIwJyBoZWlnaHQ9JzIwMCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzExMCcgeT0nMzUnIHdpZHRoPScxMDAnIGhlaWdodD0nMTMwJyByeD0nNDgnIGZpbGw9JyMyMjJhMzUnIHN0cm9rZT0nIzAwZDRmZicgc3Ryb2tlLXdpZHRoPSczJy8+PGxpbmUgeDE9JzE2MCcgeTE9JzM1JyB4Mj0nMTYwJyB5Mj0nODUnIHN0cm9rZT0nIzAwZDRmZicgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMTUzJyB5PSc1Micgd2lkdGg9JzE0JyBoZWlnaHQ9JzI2JyByeD0nNycgZmlsbD0nIzAwZDRmZicvPjx0ZXh0IHg9JzE2MCcgeT0nMTg4JyBmb250LXNpemU9JzEzJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+Ry1Qcm8gV2lyZWxlc3MgKEJsYWNrKTwvdGV4dD48L3N2Zz4="
+                         alt="電競滑鼠預覽">
+                    <div>
+                        <h3 style="margin-bottom:8px;">GL-X 超輕量無線電競滑鼠</h3>
+                        <p style="font-size:14px; color:#c9d1d9; margin-bottom:12px;">重量僅 60g｜HERO 2 感應器｜最高 8K 回報率</p>
+                        <button type="button" class="btn-primary" onclick="changeColor('black')">切換：幻影黑</button>
+                        <button type="button" class="btn-secondary" onclick="changeColor('white')">切換：極光白</button>
+                        <button type="button" class="btn-accent" onclick="changeColor('orange')">切換：限定橘</button>
+                        <br><br>
+                        <button type="button" class="btn-secondary" onclick="toggleFrame()">切換外框圓角樣式</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ch11-1-1: 商品規格比較表 -->
+            <section id="specs">
+                <h2>📊 電競滑鼠規格比較表</h2>
+                <table>
+                    <tr>
+                        <th>型號名稱</th>
+                        <th>重量</th>
+                        <th>連線方式</th>
+                        <th>最大 DPI</th>
+                        <th>價格</th>
+                    </tr>
+                    <tr>
+                        <td>GL-X 超輕量無線滑鼠</td>
+                        <td>60 g</td>
+                        <td>2.4G 無線 / 有線雙模</td>
+                        <td>32,000 DPI</td>
+                        <td>NT$ 3,290</td>
+                    </tr>
+                    <tr>
+                        <td>GL-Mini 競技有線滑鼠</td>
+                        <td>54 g</td>
+                        <td>超柔軟傘繩有線</td>
+                        <td>26,000 DPI</td>
+                        <td>NT$ 1,490</td>
+                    </tr>
+                    <tr>
+                        <td>GL-Pro 藍牙三模滑鼠</td>
+                        <td>72 g</td>
+                        <td>2.4G / 藍牙 / 有線</td>
+                        <td>20,000 DPI</td>
+                        <td>NT$ 1,990</td>
+                    </tr>
+                    <tr>
+                        <td>GL-Ergo 人體工學滑鼠</td>
+                        <td>85 g</td>
+                        <td>2.4G 無線</td>
+                        <td>25,600 DPI</td>
+                        <td>NT$ 2,490</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- ch11-2: 線上訂購結帳表單 -->
+            <section id="order">
+                <h2>📝 線上訂購與結帳表單</h2>
+                <form id="order-form">
+                    <label for="cust-name">收件姓名：</label>
+                    <input type="text" id="cust-name" name="name" required placeholder="例如：黃詠翔"><br>
+
+                    <label for="cust-email">電子郵件：</label>
+                    <input type="email" id="cust-email" name="email" placeholder="example@mail.com"><br>
+
+                    <label for="cust-phone">聯絡電話：</label>
+                    <input type="tel" id="cust-phone" name="phone" value="0912-345-678"><br>
+
+                    <label for="cust-date">希望到貨日：</label>
+                    <input type="date" id="cust-date" name="date"><br>
+
+                    <label for="cust-qty">訂購數量(1-5)：</label>
+                    <select id="cust-qty" name="qty">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select><br>
+
+                    <fieldset>
+                        <legend>付款方式</legend>
+                        <input type="radio" name="pay" id="pay-card" value="信用卡線上刷卡" checked>
+                        <label for="pay-card">信用卡線上刷卡</label>
+                        <input type="radio" name="pay" id="pay-cod" value="超商取貨付款">
+                        <label for="pay-cod">超商取貨付款</label>
+                        <input type="radio" name="pay" id="pay-atm" value="ATM 轉帳">
+                        <label for="pay-atm">ATM 轉帳</label>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>加購項目（可複選）</legend>
+                        <input type="checkbox" name="addon" value="備用鐵氟龍鼠貼"> 備用鐵氟龍鼠貼 (+NT$150) &nbsp;
+                        <input type="checkbox" name="addon" value="延長保固一年"> 延長保固一年 (+NT$300)
+                    </fieldset>
+
+                    <label for="cust-note">訂單備註：</label><br>
+                    <textarea id="cust-note" name="note" rows="3" cols="45" placeholder="例如：請幫我放警衛室"></textarea><br><br>
+
+                    <input type="button" class="btn-primary" value="確認送出訂單" onclick="submitOrder()">
+                    <input type="reset" class="btn-secondary" value="清空表單">
+                </form>
+                <div id="order-result">填寫上方表單後按下「確認送出訂單」，訂單明細會顯示在這裡。</div>
+            </section>
+
+            <!-- ch11-1-2: 定義清單 FAQ -->
+            <section id="faq">
+                <h2>❓ 常見問題（FAQ）</h2>
+                <dl>
+                    <dt>下單後多久會出貨？</dt>
+                    <dd>平日下午 3 點前下單當日出貨，超商取貨約 2～3 個工作天送達。</dd>
+                    <dt>免運費門檻是多少？</dt>
+                    <dd>單筆購物車金額滿 NT$2,000 即享免運優惠，未滿則酌收運費 NT$60。</dd>
+                    <dt>商品保固怎麼計算？</dt>
+                    <dd>所有電競滑鼠與機械式鍵盤皆享原廠 2 年非人為損壞換新保固。</dd>
+                    <dt>可以退換貨嗎？</dt>
+                    <dd>依照消保法規定，享有 7 天鑑賞期（非試用期），商品保持完整即可申請退換。</dd>
+                </dl>
+            </section>
+        </main>
+    </div>
+
+    <!-- ch8: Aside 側邊欄（作者資訊 + 今日優惠 + 動態購物車） -->
+    <aside id="aside">
+        <div class="aside-box">
+            <h3>👤 作者資訊</h3>
+            <p style="font-size:13px; line-height:1.8;">
+                班級：<strong>資工二乙</strong><br>
+                學號：<strong>41418234</strong><br>
+                姓名：<strong>黃詠翔</strong>
+            </p>
+        </div>
+
+        <div class="aside-box">
+            <h3>📅 今日限定優惠</h3>
+            <div id="daily-promo-aside" class="promo-badge">載入中...</div>
+        </div>
+
+        <div class="aside-box">
+            <h3>🛒 我的購物車 (<span id="cart-count">0</span>)</h3>
+            <ul id="cart-list" class="cart-list">
+                <li style="color:#8b949e; border:none;">目前購物車是空的</li>
+            </ul>
+            <div style="font-size:14px; border-top:1px solid #30363d; padding-top:10px;">
+                <div>小計：NT$ <span id="cart-subtotal">0</span></div>
+                <div id="shipping-msg" style="color:#ff9500; font-size:12px; margin:4px 0;">未滿 2000 運費 NT$ 60</div>
+                <div style="font-size:16px; font-weight:bold; color:#00d4ff;">總計：NT$ <span id="cart-total">0</span></div>
+            </div>
+            <div style="margin-top:10px; display:flex; flex-direction:column; gap:6px;">
+                <button type="button" class="btn-secondary" onclick="popLastItem()">移除最後一項 (pop)</button>
+                <button type="button" class="btn-sm" style="padding:6px;" onclick="clearCart()">清空購物車</button>
+            </div>
+        </div>
+
+        <div class="aside-box">
+            <h3>🔗 作業快速連結</h3>
+            <p style="font-size:13px;"><a href="tech.html">👉 前往「特殊技術彙整頁」（加分項）</a></p>
+        </div>
+    </aside>
+
+    <!-- ch8: Fixed 回到頁首 -->
+    <div id="fixed">
+        <a href="#header">▲ 回到頁首</a>
+    </div>
+
+    <!-- ch8: Footer 頁尾 -->
+    <footer id="footer">
+        <p>© 2026 GEAR LAB 電競裝備實驗室 ｜ <strong>資工二乙 41418234 黃詠翔</strong> ｜ 本網站僅供網頁設計課程期末報告使用</p>
+    </footer>
+
+    <!-- JavaScript 整合 ch13, ch14, ch15 -->
+    <script>
+        var products = [
+            { name: "GL-X 超輕量無線滑鼠", price: 3290, inStock: true,  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nIzAwZDRmZicgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyMwMGQ0ZmYnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+R0wtWCBXaXJlbGVzczwvdGV4dD48L3N2Zz4=" },
+            { name: "GL-Mini 競技有線滑鼠", price: 1490, inStock: true,  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nIzU4YTZmZicgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyM1OGE2ZmYnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+R0wtTWluaSBXaXJlZDwvdGV4dD48L3N2Zz4=" },
+            { name: "K87 機械式熱插拔鍵盤", price: 2590, inStock: true,  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nI2ZmN2IwMCcgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyNmZjdiMDAnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+Szg3IEtleWJvYXJkPC90ZXh0Pjwvc3ZnPg==" },
+            { name: "SoundX 7.1 電競耳機",   price: 1890, inStock: true,  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nI2EzNzFmNycgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyNhMzcxZjcnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+U291bmRYIEhlYWRzZXQ8L3RleHQ+PC9zdmc+" },
+            { name: "Pro Control 電競鼠墊",  price: 590,  inStock: true,  img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nIzNmYjk1MCcgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyMzZmI5NTAnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+UHJvIE1vdXNlcGFkPC90ZXh0Pjwvc3ZnPg==" },
+            { name: "8K 無線接收器 (補貨中)", price: 790,  inStock: false, img: "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMDAnIGhlaWdodD0nMTgwJz48cmVjdCB3aWR0aD0nMzAwJyBoZWlnaHQ9JzE4MCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzE1JyB5PScxNScgd2lkdGg9JzI3MCcgaGVpZ2h0PScxNTAnIHJ4PScxMicgZmlsbD0nIzhiOTQ5ZScgZmlsbC1vcGFjaXR5PScwLjIyJyBzdHJva2U9JyM4Yjk0OWUnIHN0cm9rZS13aWR0aD0nMicvPjx0ZXh0IHg9JzE1MCcgeT0nOTgnIGZvbnQtc2l6ZT0nMjAnIGZvbnQtd2VpZ2h0PSdib2xkJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+OEsgUmVjZWl2ZXI8L3RleHQ+PC9zdmc+" }
+        ];
+
+        var cart = [];
+
+        function showDailyPromo() {
+            var dayText = "";
+            switch (new Date().getDay()) {
+                case 0: dayText = "週日：全館滿 2000 免運"; break;
+                case 1: dayText = "週一：滑鼠系列現折 100"; break;
+                case 2: dayText = "週二：加購鼠貼享半價"; break;
+                case 3: dayText = "週三：全館免運日"; break;
+                case 4: dayText = "週四：鍵盤系列送拔鍵器"; break;
+                case 5: dayText = "週五：耳機系列現折 150"; break;
+                case 6: dayText = "週六：週末會員雙倍點數"; break;
+            }
+            document.getElementById("daily-promo-main").innerHTML = dayText;
+            document.getElementById("daily-promo-aside").innerHTML = dayText;
+        }
+
+        function renderProducts(keyword) {
+            var container = document.getElementById("product-list");
+            var html = "";
+            for (var i = 0; i < products.length; i++) {
+                var p = products[i];
+                if (keyword && p.name.toLowerCase().indexOf(keyword.toLowerCase()) === -1) {
+                    continue;
+                }
+                html += "<div class='product-card'>";
+                html += "<img src='" + p.img + "' alt='" + p.name + "'>";
+                html += "<h3>" + p.name + "</h3>";
+                html += "<div class='price'>NT$ " + p.price + "</div>";
+                if (p.inStock) {
+                    html += "<button type='button' class='btn-primary' onclick='addToCart(" + i + ")'>加入購物車</button>";
+                } else {
+                    html += "<span class='stock-out'>暫時缺貨</span>";
+                }
+                html += "</div>";
+            }
+            container.innerHTML = html || "<p style='color:#8b949e;'>找不到符合的商品。</p>";
+        }
+
+        function filterProducts() {
+            var kw = document.getElementById("search-input").value;
+            renderProducts(kw);
+        }
+
+        function clearSearch() {
+            document.getElementById("search-input").value = "";
+            renderProducts("");
+        }
+
+        function addToCart(index) {
+            cart.push(products[index]);
+            updateCartUI();
+        }
+
+        function removeItem(idx) {
+            cart.splice(idx, 1);
+            updateCartUI();
+        }
+
+        function popLastItem() {
+            if (cart.length > 0) {
+                cart.pop();
+                updateCartUI();
+            }
+        }
+
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function calcSubtotal() {
+            var sum = 0;
+            for (var i = 0; i < cart.length; i++) {
+                sum += cart[i].price;
+            }
+            return sum;
+        }
+
+        function updateCartUI() {
+            var listEl = document.getElementById("cart-list");
+            listEl.innerHTML = "";
+            document.getElementById("cart-count").innerHTML = cart.length;
+
+            if (cart.length === 0) {
+                var emptyLi = document.createElement("li");
+                emptyLi.style.color = "#8b949e";
+                emptyLi.style.border = "none";
+                emptyLi.innerHTML = "目前購物車是空的";
+                listEl.appendChild(emptyLi);
+            } else {
+                for (var i = 0; i < cart.length; i++) {
+                    var li = document.createElement("li");
+                    li.innerHTML = "<span>" + cart[i].name + " ($" + cart[i].price + ")</span>" +
+                                   "<button class='btn-sm' onclick='removeItem(" + i + ")'>刪</button>";
+                    listEl.appendChild(li);
+                }
+            }
+
+            var subtotal = calcSubtotal();
+            var shipping = (subtotal === 0 || subtotal >= 2000) ? 0 : 60;
+            document.getElementById("cart-subtotal").innerHTML = subtotal;
+            document.getElementById("cart-total").innerHTML = subtotal + shipping;
+
+            var msg = "";
+            if (subtotal === 0) {
+                msg = "尚未選購商品";
+            } else if (subtotal >= 2000) {
+                msg = "🎉 已達免運門檻（免運費）！";
+            } else {
+                msg = "再買 NT$ " + (2000 - subtotal) + " 即可免運（目前運費 NT$ 60）";
+            }
+            document.getElementById("shipping-msg").innerHTML = msg;
+        }
+
+        function changeColor(color) {
+            var img = document.getElementById("preview-img");
+            if (color === "white") {
+                img.setAttribute("src", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMjAnIGhlaWdodD0nMjAwJz48cmVjdCB3aWR0aD0nMzIwJyBoZWlnaHQ9JzIwMCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzExMCcgeT0nMzUnIHdpZHRoPScxMDAnIGhlaWdodD0nMTMwJyByeD0nNDgnIGZpbGw9JyNlNmVkZjMnIHN0cm9rZT0nIzU4YTZmZicgc3Ryb2tlLXdpZHRoPSczJy8+PGxpbmUgeDE9JzE2MCcgeTE9JzM1JyB4Mj0nMTYwJyB5Mj0nODUnIHN0cm9rZT0nIzU4YTZmZicgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMTUzJyB5PSc1Micgd2lkdGg9JzE0JyBoZWlnaHQ9JzI2JyByeD0nNycgZmlsbD0nIzU4YTZmZicvPjx0ZXh0IHg9JzE2MCcgeT0nMTg4JyBmb250LXNpemU9JzEzJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+Ry1Qcm8gV2lyZWxlc3MgKFdoaXRlKTwvdGV4dD48L3N2Zz4=");
+            } else if (color === "orange") {
+                img.setAttribute("src", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMjAnIGhlaWdodD0nMjAwJz48cmVjdCB3aWR0aD0nMzIwJyBoZWlnaHQ9JzIwMCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzExMCcgeT0nMzUnIHdpZHRoPScxMDAnIGhlaWdodD0nMTMwJyByeD0nNDgnIGZpbGw9JyNmZjdiMDAnIHN0cm9rZT0nI2ZmZDE2Nicgc3Ryb2tlLXdpZHRoPSczJy8+PGxpbmUgeDE9JzE2MCcgeTE9JzM1JyB4Mj0nMTYwJyB5Mj0nODUnIHN0cm9rZT0nI2ZmZDE2Nicgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMTUzJyB5PSc1Micgd2lkdGg9JzE0JyBoZWlnaHQ9JzI2JyByeD0nNycgZmlsbD0nI2ZmZDE2NicvPjx0ZXh0IHg9JzE2MCcgeT0nMTg4JyBmb250LXNpemU9JzEzJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+Ry1Qcm8gV2lyZWxlc3MgKE9yYW5nZSk8L3RleHQ+PC9zdmc+");
+            } else {
+                img.setAttribute("src", "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSczMjAnIGhlaWdodD0nMjAwJz48cmVjdCB3aWR0aD0nMzIwJyBoZWlnaHQ9JzIwMCcgZmlsbD0nIzExMTYxZCcvPjxyZWN0IHg9JzExMCcgeT0nMzUnIHdpZHRoPScxMDAnIGhlaWdodD0nMTMwJyByeD0nNDgnIGZpbGw9JyMyMjJhMzUnIHN0cm9rZT0nIzAwZDRmZicgc3Ryb2tlLXdpZHRoPSczJy8+PGxpbmUgeDE9JzE2MCcgeTE9JzM1JyB4Mj0nMTYwJyB5Mj0nODUnIHN0cm9rZT0nIzAwZDRmZicgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMTUzJyB5PSc1Micgd2lkdGg9JzE0JyBoZWlnaHQ9JzI2JyByeD0nNycgZmlsbD0nIzAwZDRmZicvPjx0ZXh0IHg9JzE2MCcgeT0nMTg4JyBmb250LXNpemU9JzEzJyBmaWxsPScjZTZlZGYzJyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nc2Fucy1zZXJpZic+Ry1Qcm8gV2lyZWxlc3MgKEJsYWNrKTwvdGV4dD48L3N2Zz4=");
+            }
+        }
+
+        function toggleFrame() {
+            var img = document.getElementById("preview-img");
+            img.className = (img.className === "img-square") ? "img-round" : "img-square";
+        }
+
+        function toggleTheme() {
+            document.body.className = (document.body.className === "light-mode") ? "" : "light-mode";
+        }
+
+        function submitOrder() {
+            var name = document.getElementsByName("name")[0].value || "未填寫";
+            var email = document.getElementsByName("email")[0].value || "未填寫";
+            var phone = document.getElementsByName("phone")[0].value || "未填寫";
+            var date = document.getElementsByName("date")[0].value || "不指定";
+            var qty = document.getElementsByName("qty")[0].value;
+            var note = document.getElementsByName("note")[0].value || "無";
+
+            var payList = document.getElementsByName("pay");
+            var pay = "";
+            for (var i = 0; i < payList.length; i++) {
+                if (payList[i].checked) pay = payList[i].value;
+            }
+
+            var addons = document.getElementsByName("addon");
+            var addonText = [];
+            for (var j = 0; j < addons.length; j++) {
+                if (addons[j].checked) addonText.push(addons[j].value);
+            }
+
+            document.getElementById("order-result").innerHTML =
+                "<strong>✅ 訂單已送出（模擬展示）：</strong><br>" +
+                "收件人：" + name + "｜電話：" + phone + "<br>" +
+                "Email：" + email + "｜希望到貨日：" + date + "<br>" +
+                "數量：" + qty + "｜付款方式：" + pay + "<br>" +
+                "加購項目：" + (addonText.length ? addonText.join("、") : "無") + "<br>" +
+                "備註：" + note;
+        }
+
+        window.onload = function () {
+            showDailyPromo();
+            renderProducts("");
+            updateCartUI();
+        };
+    </script>
+</body>
+</html>

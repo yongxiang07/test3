@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特殊技術與應用位置彙整｜資工二乙 41418234 黃詠翔</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="header">
+        <h1>特殊技術與應用位置彙整</h1>
+        <p>GEAR LAB 電競裝備實驗室 — 期末實作加分項 ｜ <strong>資工二乙 41418234 黃詠翔</strong></p>
+        <div id="gohome">
+            <a href="index.html">← 返回商店首頁</a>
+        </div>
+    </header>
+
+    <div id="menu-bar" class="clearfix">
+        <ul class="menu">
+            <li><a href="index.html#hero">商店首頁</a></li>
+            <li><a href="index.html#products">商品區</a></li>
+            <li><a href="index.html#specs">規格表</a></li>
+            <li><a href="index.html#order">訂購表單</a></li>
+            <li><a href="tech.html">技術彙整頁</a></li>
+        </ul>
+    </div>
+
+    <div style="max-width:1050px; margin:24px auto; padding:0 16px;">
+        <section>
+            <h2>📌 課堂範例技術對照與連結</h2>
+            <p style="font-size:14px; color:#8b949e; margin-bottom:14px;">
+                點擊右側「前往應用位置」按鈕，即可直接跳轉至商店主網頁（<code>index.html</code>）實際套用該技術的區塊：
+            </p>
+            <table>
+                <tr>
+                    <th style="width:12%;">對應章節</th>
+                    <th style="width:24%;">特殊技術名稱</th>
+                    <th style="width:44%;">本網站應用說明</th>
+                    <th style="width:20%;">目標網頁連結</th>
+                </tr>
+                <tr>
+                    <td><strong>ch8</strong><br>(8-1-1 ~ 8-2)</td>
+                    <td>語意標籤版型骨架<br>與 Fixed 定位</td>
+                    <td>使用 <code>&lt;header&gt;</code>、<code>&lt;nav&gt;</code>、<code>&lt;main&gt;</code>、<code>&lt;aside&gt;</code>、<code>&lt;footer&gt;</code> 切出雙欄商店骨架，並在右下角放置 <code>position: fixed</code> 回到頁首按鈕。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#header">前往頁首 / 骨架</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch9</strong><br>(9-1 ~ 9-2)</td>
+                    <td>CSS 多層級下拉選單</td>
+                    <td>使用 <code>display: none</code> 與 <code>li:hover &gt; ul</code> 製作三層級商品分類導覽列（所有商品 → 滑鼠規格比較 → 無線/有線）。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#menu-bar">前往下拉選單</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch11-1-1</strong></td>
+                    <td>HTML 表格與斑馬紋</td>
+                    <td>使用 <code>&lt;table&gt;</code>、<code>tr:nth-child(even)</code> 與 <code>tr:hover</code> 製作電競滑鼠規格比較表。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#specs">前往規格比較表</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch11-1-2</strong></td>
+                    <td>定義清單 <code>&lt;dl&gt;</code></td>
+                    <td>使用 <code>&lt;dl&gt;&lt;dt&gt;&lt;dd&gt;</code> 與 hover 效果製作商店常見問題（FAQ）。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#faq">前往常見問題</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch11-2</strong><br>(2-1 ~ 2-4)</td>
+                    <td>表單元件與 JS 讀取</td>
+                    <td>整合 <code>text</code>、<code>email</code>、<code>tel</code>、<code>date</code>、<code>select</code>、<code>radio</code>、<code>checkbox</code>、<code>textarea</code> 與 <code>submitOrder()</code> 讀取顯示結果。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#order">前往訂購表單</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch13-1-1 ~ 13-1-2</strong></td>
+                    <td><code>if/else</code>、三元運算與 <code>switch</code></td>
+                    <td>用 <code>switch(new Date().getDay())</code> 顯示每日限定優惠，用 <code>if/else if/else</code> 與三元運算子計算滿 2000 免運。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#hero">前往優惠橫幅</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch13-2</strong><br>(2-1 ~ 2-4)</td>
+                    <td><code>for</code> 迴圈與 <code>continue</code></td>
+                    <td>用 <code>for</code> 迴圈自動渲染所有商品卡片與計算總額，搜尋時搭配 <code>continue</code> 跳過不符合的商品。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#products">前往商品展示區</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch14</strong><br>(14-1 ~ 14-3)</td>
+                    <td>陣列 <code>push/pop</code>、函式與事件</td>
+                    <td>用陣列管理購物車（<code>push</code> 加入、<code>pop</code> 移除最後一項），搭配 <code>onkeyup</code> 即時搜尋與 <code>window.onload</code> 初始化。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#aside">前往側邊購物車</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch15-2-1</strong></td>
+                    <td>DOM <code>setAttribute</code></td>
+                    <td>點擊配色按鈕後，動態修改 <code>&lt;img&gt;</code> 的 <code>src</code> 屬性切換商品顏色（黑／白／橘）。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#showcase">前往配色切換區</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch15-2-2</strong></td>
+                    <td>DOM 更改 <code>className</code></td>
+                    <td>動態切換展示圖片的圓角外框樣式，以及整個網頁的深色／淺色外觀模式。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#showcase">前往樣式切換</a></td>
+                </tr>
+                <tr>
+                    <td><strong>ch15-2-3 ~ 15-2-4</strong></td>
+                    <td>DOM 新增與刪除節點</td>
+                    <td>購物車使用 <code>createElement</code> 與 <code>appendChild</code> 動態產生清單項目，並提供刪除功能。</td>
+                    <td><a class="btn-primary" style="display:inline-block; padding:5px 10px; font-size:13px;" href="index.html#aside">前往購物車清單</a></td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <footer id="footer">
+        <p>© 2026 GEAR LAB 電競裝備實驗室 ｜ <strong>資工二乙 41418234 黃詠翔</strong> ｜ <a href="index.html">回到商店首頁</a></p>
+    </footer>
+</body>
+</html>
